@@ -1,0 +1,45 @@
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_orig/com/sonymobile/camera/addon/capturingmode/CapturingModeSelectorController$SomcCameraOpenRequestHandler.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_patched/com/sonymobile/camera/addon/capturingmode/CapturingModeSelectorController$SomcCameraOpenRequestHandler.smali"
+index 7d6bece..6d4c8f0 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_orig/com/sonymobile/camera/addon/capturingmode/CapturingModeSelectorController$SomcCameraOpenRequestHandler.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_patched/com/sonymobile/camera/addon/capturingmode/CapturingModeSelectorController$SomcCameraOpenRequestHandler.smali"
+@@ -111,9 +111,9 @@
+ 
+     .line 81
+     .local v2, "intent":Landroid/content/Intent;
+-    const-string v3, "com.sonyericsson.android.camera"
++    const-string v3, "com.sonymobile.photopro"
+ 
+-    const-string v4, "com.sonyericsson.android.camera.CameraActivity"
++    const-string v4, "com.sonymobile.photopro.PhotoProActivity"
+ 
+     invoke-virtual {v2, v3, v4}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_orig/com/sonymobile/camera/addon/common/CameraLogger2Option.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_patched/com/sonymobile/camera/addon/common/CameraLogger2Option.smali"
+index 765ed86..87b4c99 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_orig/com/sonymobile/camera/addon/common/CameraLogger2Option.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_patched/com/sonymobile/camera/addon/common/CameraLogger2Option.smali"
+@@ -6,9 +6,9 @@
+ # static fields
+ .field public static final DEFAULT_LOG_LEVEL:I = 0x2
+ 
+-.field public static final DEFAULT_WITH_METHOD_VALUE:Z = false
++.field public static final DEFAULT_WITH_METHOD_VALUE:Z
+ 
+-.field public static final DEFAULT_WITH_TIME_VALUE:Z = false
++.field public static final DEFAULT_WITH_TIME_VALUE:Z
+ 
+ 
+ # direct methods
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_orig/com/sonymobile/camera/addon/common/capturingmode/BaseSelectorController.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_patched/com/sonymobile/camera/addon/common/capturingmode/BaseSelectorController.smali"
+index 25939d4..9bca14c 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_orig/com/sonymobile/camera/addon/common/capturingmode/BaseSelectorController.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\addon_patched/com/sonymobile/camera/addon/common/capturingmode/BaseSelectorController.smali"
+@@ -12,7 +12,7 @@
+ 
+ 
+ # static fields
+-.field protected static final DEBUG:Z = false
++.field protected static final DEBUG:Z
+ 
+ .field protected static final TAG:Ljava/lang/String;
+ 

@@ -1,0 +1,474 @@
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/ActivityThread.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/ActivityThread.smali"
+index 0f1c061..d7924d1 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/ActivityThread.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/ActivityThread.smali"
+@@ -101,9 +101,9 @@
+ 
+ .field private static final blacklist VM_PROCESS_STATE_JANK_IMPERCEPTIBLE:I = 0x1
+ 
+-.field private static final blacklist VM_PROCESS_STATE_JANK_PERCEPTIBLE:I = 0x0
++.field private static final blacklist VM_PROCESS_STATE_JANK_PERCEPTIBLE:I
+ 
+-.field static final greylist-max-o localLOGV:Z = false
++.field static final greylist-max-o localLOGV:Z
+ 
+ .field private static volatile greylist sCurrentActivityThread:Landroid/app/ActivityThread;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/DisabledWallpaperManager.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/DisabledWallpaperManager.smali"
+index fc9e202..060ced7 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/DisabledWallpaperManager.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/DisabledWallpaperManager.smali"
+@@ -4,7 +4,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/IActivityTaskManager.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/IActivityTaskManager.smali"
+index ccebc6d..738a887 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/IActivityTaskManager.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/IActivityTaskManager.smali"
+@@ -291,6 +291,14 @@
+     .end annotation
+ .end method
+ 
++.method public whitelist getStackInfo(II)Ljava/lang/Object;
++    .registers 4
++
++    const/4 v0, 0x0
++
++    return-object v0
++.end method
++
+ .method public abstract blacklist getTaskBounds(I)Landroid/graphics/Rect;
+     .annotation system Ldalvik/annotation/Throws;
+         value = {
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/LocalActivityManager.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/LocalActivityManager.smali"
+index 69f9f28..279c9bc 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/LocalActivityManager.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/LocalActivityManager.smali"
+@@ -29,7 +29,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "LocalActivityManager"
+ 
+-.field private static final greylist-max-o localLOGV:Z = false
++.field private static final greylist-max-o localLOGV:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/PropertyInvalidatedCache.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/PropertyInvalidatedCache.smali"
+index 89ac7da..2c1cf81 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/PropertyInvalidatedCache.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/PropertyInvalidatedCache.smali"
+@@ -58,7 +58,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "PropertyInvalidatedCache"
+ 
+-.field private static final blacklist VERIFY:Z = false
++.field private static final blacklist VERIFY:Z
+ 
+ .field private static final blacklist sCaches:Ljava/util/WeakHashMap;
+     .annotation system Ldalvik/annotation/Signature;
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/UiAutomation.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/UiAutomation.smali"
+index 20380e4..2293081 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/UiAutomation.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/UiAutomation.smali"
+@@ -51,7 +51,7 @@
+ 
+ .field public static final whitelist ROTATION_UNFREEZE:I = -0x2
+ 
+-.field private static final blacklist VERBOSE:Z = false
++.field private static final blacklist VERBOSE:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/search/SearchSession.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/search/SearchSession.smali"
+index 73ba83a..617a21a 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/search/SearchSession.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/search/SearchSession.smali"
+@@ -19,7 +19,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/smartspace/SmartspaceSession.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/smartspace/SmartspaceSession.smali"
+index 1ebee58..652f09c 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/app/smartspace/SmartspaceSession.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/app/smartspace/SmartspaceSession.smali"
+@@ -20,7 +20,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothA2dp.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothA2dp.smali"
+index cf915af..23c9dba 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothA2dp.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothA2dp.smali"
+@@ -86,7 +86,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothA2dp"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothA2dpSink.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothA2dpSink.smali"
+index 953c2b0..40fa65b 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothA2dpSink.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothA2dpSink.smali"
+@@ -21,7 +21,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothA2dpSink"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothAdapter.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothAdapter.smali"
+index d4c53a8..15408f0 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothAdapter.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothAdapter.smali"
+@@ -218,7 +218,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothAdapter"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ .field public static blacklist mBTOnCallerName:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothAvrcpController.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothAvrcpController.smali"
+index 7676c4b..dfb563e 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothAvrcpController.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothAvrcpController.smali"
+@@ -17,7 +17,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothAvrcpController"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothBroadcast.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothBroadcast.smali"
+index 2017b94..42676aa 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothBroadcast.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothBroadcast.smali"
+@@ -31,7 +31,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "BluetoothBroadcast"
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothCsipSetCoordinator.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothCsipSetCoordinator.smali"
+index 9518031..facec96 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothCsipSetCoordinator.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothCsipSetCoordinator.smali"
+@@ -47,7 +47,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "BluetoothCsipSetCoordinator"
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothDeviceGroup.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothDeviceGroup.smali"
+index da41302..beb87e5 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothDeviceGroup.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothDeviceGroup.smali"
+@@ -63,7 +63,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "BluetoothDeviceGroup"
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothDun.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothDun.smali"
+index 5bad30a..a45fc3e 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothDun.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothDun.smali"
+@@ -13,7 +13,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "BluetoothDun"
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothGattServer.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothGattServer.smali"
+index 8126cbe..4051bc3 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothGattServer.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothGattServer.smali"
+@@ -21,7 +21,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothGattServer"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothHapClient.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothHapClient.smali"
+index 0058d20..0c1049e 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothHapClient.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothHapClient.smali"
+@@ -67,7 +67,7 @@
+     .end annotation
+ .end field
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothHeadsetClient.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothHeadsetClient.smali"
+index d379310..1504d88 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothHeadsetClient.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothHeadsetClient.smali"
+@@ -214,7 +214,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothHeadsetClient"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothHearingAid.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothHearingAid.smali"
+index 27eb040..fcc3e21 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothHearingAid.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothHearingAid.smali"
+@@ -63,7 +63,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothHearingAid"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothLeBroadcast.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothLeBroadcast.smali"
+index 8998722..2910f9f 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothLeBroadcast.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothLeBroadcast.smali"
+@@ -24,7 +24,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "BluetoothLeBroadcast"
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothLeCallControl.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothLeCallControl.smali"
+index e091ef6..cf8ddc6 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothLeCallControl.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothLeCallControl.smali"
+@@ -54,7 +54,7 @@
+ 
+ .field public static final blacklist TERMINATION_REASON_SERVER_HANGUP:I = 0x3
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothMap.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothMap.smali"
+index 4b3d741..d15b19b 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothMap.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothMap.smali"
+@@ -38,7 +38,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothMap"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ .field private static final blacklist sBluetoothConnectionCache:Landroid/bluetooth/BluetoothMap$BluetoothCache;
+     .annotation system Ldalvik/annotation/Signature;
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothPan.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothPan.smali"
+index 2b70866..26b0727 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothPan.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothPan.smali"
+@@ -57,7 +57,7 @@
+ 
+ .field public static final whitelist TETHERING_STATE_ON:I = 0x2
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothPbapClient.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothPbapClient.smali"
+index ee9814f..af51bc4 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothPbapClient.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothPbapClient.smali"
+@@ -30,7 +30,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothPbapClient"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothSap.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothSap.smali"
+index 9e32902..26f8df9 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothSap.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothSap.smali"
+@@ -36,7 +36,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothSap"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ .field private static final blacklist sBluetoothConnectionCache:Landroid/bluetooth/BluetoothSap$BluetoothCache;
+     .annotation system Ldalvik/annotation/Signature;
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothVolumeControl.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothVolumeControl.smali"
+index 22f4b3e..091126b 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/BluetoothVolumeControl.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/BluetoothVolumeControl.smali"
+@@ -28,7 +28,7 @@
+ 
+ .field private static final blacklist TAG:Ljava/lang/String; = "BluetoothVolumeControl"
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/le/BluetoothLeScanner.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/le/BluetoothLeScanner.smali"
+index 09b8fd6..4a975c4 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/bluetooth/le/BluetoothLeScanner.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/bluetooth/le/BluetoothLeScanner.smali"
+@@ -22,7 +22,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "BluetoothLeScanner"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/content/AsyncQueryHandler.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/content/AsyncQueryHandler.smali"
+index ac12b4a..41c35aa 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/content/AsyncQueryHandler.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/content/AsyncQueryHandler.smali"
+@@ -23,7 +23,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "AsyncQuery"
+ 
+-.field private static final greylist-max-o localLOGV:Z = false
++.field private static final greylist-max-o localLOGV:Z
+ 
+ .field private static greylist-max-o sLooper:Landroid/os/Looper;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/content/pm/IPackageManager.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/content/pm/IPackageManager.smali"
+index ee3e529..484163a 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/content/pm/IPackageManager.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/content/pm/IPackageManager.smali"
+@@ -1580,6 +1580,31 @@
+     .end annotation
+ .end method
+ 
++.method public whitelist setComponentEnabledSetting(Landroid/content/ComponentName;III)V
++    .registers 11
++    .annotation system Ldalvik/annotation/Throws;
++        value = {
++            Landroid/os/RemoteException;
++        }
++    .end annotation
++
++    const/4 v5, 0x0
++
++    move-object v0, p0
++
++    move-object v1, p1
++
++    move v2, p2
++
++    move v3, p3
++
++    move v4, p4
++
++    invoke-interface/range {v0 .. v5}, Landroid/content/pm/IPackageManager;->setComponentEnabledSetting(Landroid/content/ComponentName;IIILjava/lang/String;)V
++
++    return-void
++.end method
++
+ .method public abstract greylist setComponentEnabledSetting(Landroid/content/ComponentName;IIILjava/lang/String;)V
+     .annotation system Ldalvik/annotation/Throws;
+         value = {
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/content/res/StringBlock.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/content/res/StringBlock.smali"
+index 0495b73..775ef8f 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/content/res/StringBlock.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/content/res/StringBlock.smali"
+@@ -18,7 +18,7 @@
+ # static fields
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "AssetManager"
+ 
+-.field private static final greylist-max-o localLOGV:Z = false
++.field private static final greylist-max-o localLOGV:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/ddm/DdmHandleProfiling.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/ddm/DdmHandleProfiling.smali"
+index 1c8899b..5afc8c7 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/ddm/DdmHandleProfiling.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/ddm/DdmHandleProfiling.smali"
+@@ -18,7 +18,7 @@
+ 
+ .field public static final greylist-max-o CHUNK_SPSS:I
+ 
+-.field private static final greylist-max-o DEBUG:Z = false
++.field private static final greylist-max-o DEBUG:Z
+ 
+ .field private static greylist-max-o mInstance:Landroid/ddm/DdmHandleProfiling;
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/graphics/drawable/NinePatchDrawable.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/graphics/drawable/NinePatchDrawable.smali"
+index f46f841..86de88e 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/graphics/drawable/NinePatchDrawable.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/graphics/drawable/NinePatchDrawable.smali"
+@@ -12,7 +12,7 @@
+ 
+ 
+ # static fields
+-.field private static final greylist-max-o DEFAULT_DITHER:Z = false
++.field private static final greylist-max-o DEFAULT_DITHER:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/hardware/camera2/CaptureResult.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/hardware/camera2/CaptureResult.smali"
+index da85000..d5cf91e 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\fw265/android/hardware/camera2/CaptureResult.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\fwj9/android/hardware/camera2/CaptureResult.smali"
+@@ -1464,7 +1464,7 @@
+     .end annotation
+ .end field
+ 
+-.field private static final greylist-max-o VERBOSE:Z = false
++.field private static final greylist-max-o VERBOSE:Z
+ 
+ 
+ # instance fields

@@ -1,0 +1,189 @@
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/pm/DexOptHelper.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/pm/DexOptHelper.smali"
+index 8f985ad..036f8da 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/pm/DexOptHelper.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/pm/DexOptHelper.smali"
+@@ -12,7 +12,7 @@
+ 
+ 
+ # static fields
+-.field public static sArtManagerLocalIsInitialized:Z = false
++.field public static sArtManagerLocalIsInitialized:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/policy/PhoneWindowManager.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/policy/PhoneWindowManager.smali"
+index fd84ec1..77e644d 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/policy/PhoneWindowManager.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/policy/PhoneWindowManager.smali"
+@@ -2176,7 +2176,7 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_21
++    if-nez v0, :cond_22
+ 
+     .line 5815
+     invoke-virtual {p0}, Lcom/android/server/policy/PhoneWindowManager;->getLidBehavior()I
+@@ -2191,7 +2191,7 @@
+ 
+     if-eq v0, v1, :cond_13
+ 
+-    goto :goto_21
++    goto :goto_22
+ 
+     .line 5818
+     :cond_13
+@@ -2199,7 +2199,7 @@
+ 
+     invoke-interface {v0}, Lcom/android/server/policy/WindowManagerPolicy$WindowManagerFuncs;->lockDeviceNow()V
+ 
+-    goto :goto_21
++    goto :goto_22
+ 
+     .line 5821
+     :cond_19
+@@ -2209,17 +2209,19 @@
+ 
+     const/4 v0, 0x3
+ 
++    const/4 v1, 0x0
++
+     invoke-virtual {p0, v2, v3, v0, v1}, Lcom/android/server/policy/PhoneWindowManager;->sleepDefaultDisplay(JII)V
+ 
+     .line 5832
+-    :cond_21
+-    :goto_21
++    :cond_22
++    :goto_22
+     iget-object v0, p0, Lcom/android/server/policy/PhoneWindowManager;->mLock:Ljava/lang/Object;
+ 
+     monitor-enter v0
+ 
+     .line 5833
+-    :try_start_24
++    :try_start_25
+     invoke-virtual {p0}, Lcom/android/server/policy/PhoneWindowManager;->updateWakeGestureListenerLp()V
+ 
+     .line 5834
+@@ -2227,12 +2229,12 @@
+ 
+     return-void
+ 
+-    :catchall_29
++    :catchall_2a
+     move-exception p0
+ 
+     monitor-exit v0
+-    :try_end_2b
+-    .catchall {:try_start_24 .. :try_end_2b} :catchall_29
++    :try_end_2c
++    .catchall {:try_start_25 .. :try_end_2c} :catchall_2a
+ 
+     throw p0
+ .end method
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/power/PowerManagerService.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/power/PowerManagerService.smali"
+index 85c99d6..e718387 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/power/PowerManagerService.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/power/PowerManagerService.smali"
+@@ -10408,43 +10408,10 @@
+ .end method
+ 
+ .method public final isSleepStateByLid()Z
+-    .registers 3
+-
+-    .line 5182
+-    invoke-virtual {p0}, Lcom/android/server/power/PowerManagerService;->getLidBehavior()I
+-
+-    move-result p0
++    .registers 2
+ 
+     const/4 v0, 0x0
+ 
+-    const/4 v1, 0x1
+-
+-    if-eq p0, v1, :cond_9
+-
+-    return v0
+-
+-    :cond_9
+-    const-string/jumbo p0, "window"
+-
+-    .line 5186
+-    invoke-static {p0}, Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Lcom/android/server/wm/WindowManagerService;
+-
+-    if-eqz p0, :cond_1b
+-
+-    .line 5195
+-    invoke-virtual {p0}, Lcom/android/server/wm/WindowManagerService;->getLidState()I
+-
+-    move-result p0
+-
+-    if-nez p0, :cond_1b
+-
+-    return v1
+-
+-    :cond_1b
+     return v0
+ .end method
+ 
+diff --git "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/power/ShutdownThread.smali" "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/power/ShutdownThread.smali"
+index f751497..d516a71 100644
+--- "a/E:\\j9110\\work\\swup\\ota\\dexcmp\\sv265/com/android/server/power/ShutdownThread.smali"
++++ "b/E:\\j9110\\work\\swup\\ota\\dexcmp\\svj9/com/android/server/power/ShutdownThread.smali"
+@@ -12,19 +12,19 @@
+ 
+ 
+ # static fields
+-.field public static METRIC_AM:Ljava/lang/String; = null
++.field public static METRIC_AM:Ljava/lang/String;
+ 
+-.field public static METRIC_PM:Ljava/lang/String; = null
++.field public static METRIC_PM:Ljava/lang/String;
+ 
+-.field public static METRIC_RADIO:Ljava/lang/String; = null
++.field public static METRIC_RADIO:Ljava/lang/String;
+ 
+-.field public static METRIC_RADIOS:Ljava/lang/String; = null
++.field public static METRIC_RADIOS:Ljava/lang/String;
+ 
+-.field public static METRIC_SEND_BROADCAST:Ljava/lang/String; = null
++.field public static METRIC_SEND_BROADCAST:Ljava/lang/String;
+ 
+-.field public static METRIC_SHUTDOWN_TIME_START:Ljava/lang/String; = null
++.field public static METRIC_SHUTDOWN_TIME_START:Ljava/lang/String;
+ 
+-.field public static METRIC_SYSTEM_SERVER:Ljava/lang/String; = null
++.field public static METRIC_SYSTEM_SERVER:Ljava/lang/String;
+ 
+ .field public static final TRON_METRICS:Landroid/util/ArrayMap;
+     .annotation system Ldalvik/annotation/Signature;
+@@ -39,19 +39,19 @@
+ 
+ .field public static final VIBRATION_ATTRIBUTES:Landroid/media/AudioAttributes;
+ 
+-.field public static mReason:Ljava/lang/String; = null
++.field public static mReason:Ljava/lang/String;
+ 
+-.field public static mReboot:Z = false
++.field public static mReboot:Z
+ 
+-.field public static mRebootHasProgressBar:Z = false
++.field public static mRebootHasProgressBar:Z
+ 
+-.field public static mRebootSafeMode:Z = false
++.field public static mRebootSafeMode:Z
+ 
+-.field public static sConfirmDialog:Landroid/app/AlertDialog; = null
++.field public static sConfirmDialog:Landroid/app/AlertDialog;
+ 
+ .field public static final sInstance:Lcom/android/server/power/ShutdownThread;
+ 
+-.field public static sIsStarted:Z = false
++.field public static sIsStarted:Z
+ 
+ .field public static final sIsStartedGuard:Ljava/lang/Object;
+ 

@@ -1,0 +1,6 @@
+# J9110 A14 Style Cover bridge
+service cover_aod /system/bin/sh /system/bin/cover_aod_daemon.sh
+    class main
+    user root
+    group root input log
+    seclabel u:r:su:s0

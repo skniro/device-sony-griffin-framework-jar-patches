@@ -1,0 +1,589 @@
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/marshal/impl/MarshalQueryableArray.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/marshal/impl/MarshalQueryableArray.smali"
+index a3a4863..4abe497 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/marshal/impl/MarshalQueryableArray.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/marshal/impl/MarshalQueryableArray.smali"
+@@ -27,7 +27,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/marshal/impl/MarshalQueryableString.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/marshal/impl/MarshalQueryableString.smali"
+index a3afa33..909967c 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/marshal/impl/MarshalQueryableString.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/marshal/impl/MarshalQueryableString.smali"
+@@ -25,7 +25,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist NUL:B
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/utils/CloseableLock.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/utils/CloseableLock.smali"
+index f9e33ab..33ff178 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/utils/CloseableLock.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/utils/CloseableLock.smali"
+@@ -15,7 +15,7 @@
+ 
+ 
+ # static fields
+-.field private static final greylist-max-o VERBOSE:Z = false
++.field private static final greylist-max-o VERBOSE:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/utils/ExtensionSessionStatsAggregator.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/utils/ExtensionSessionStatsAggregator.smali"
+index ca1d95a..dca02b7 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/camera2/utils/ExtensionSessionStatsAggregator.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/camera2/utils/ExtensionSessionStatsAggregator.smali"
+@@ -4,7 +4,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/display/AmbientDisplayConfiguration.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/display/AmbientDisplayConfiguration.smali"
+index 8db6591..117ba7d 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/display/AmbientDisplayConfiguration.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/display/AmbientDisplayConfiguration.smali"
+@@ -601,16 +601,7 @@
+ .method public blacklist doubleTapSensorAvailable()Z
+     .registers 2
+ 
+-    .line 135
+-    invoke-virtual {p0}, Landroid/hardware/display/AmbientDisplayConfiguration;->doubleTapSensorType()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v0
+-
+-    xor-int/lit8 v0, v0, 0x1
++    const/4 v0, 0x1
+ 
+     return v0
+ .end method
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/display/DisplayManagerGlobal.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/display/DisplayManagerGlobal.smali"
+index d24a781..4fd6311 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/hardware/display/DisplayManagerGlobal.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/hardware/display/DisplayManagerGlobal.smali"
+@@ -31,7 +31,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "DisplayManager"
+ 
+-.field private static final greylist-max-o USE_CACHE:Z = false
++.field private static final greylist-max-o USE_CACHE:Z
+ 
+ .field private static greylist sInstance:Landroid/hardware/display/DisplayManagerGlobal;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/AsyncPlayer.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/AsyncPlayer.smali"
+index 4e60131..8e1513b 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/AsyncPlayer.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/AsyncPlayer.smali"
+@@ -17,7 +17,7 @@
+ 
+ .field private static final greylist-max-o STOP:I = 0x2
+ 
+-.field private static final greylist-max-o mDebug:Z = false
++.field private static final greylist-max-o mDebug:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/AudioManager.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/AudioManager.smali"
+index 3355528..dbf27fb 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/AudioManager.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/AudioManager.smali"
+@@ -646,6 +646,8 @@
+ 
+ .field private static final greylist-max-o VOLUME_MIN_DB:F = -758.0f
+ 
++.field private static whitelist j9110UpmixParam:Ljava/lang/String; = "360ra_upmix_headphone=1"
++
+ .field private static final blacklist sAudioAudioVolumeGroupChangedHandler:Landroid/media/audiopolicy/AudioVolumeGroupChangeHandler;
+ 
+ .field private static greylist-max-o sAudioPatchesCached:Ljava/util/ArrayList;
+@@ -4608,6 +4610,58 @@
+     return v0
+ .end method
+ 
++.method private whitelist j9110IsHiResActive()Z
++    .registers 5
++
++    invoke-virtual {p0}, Landroid/media/AudioManager;->getActivePlaybackConfigurations()Ljava/util/List;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_28
++
++    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :cond_a
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_28
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/media/AudioPlaybackConfiguration;
++
++    invoke-virtual {v1}, Landroid/media/AudioPlaybackConfiguration;->getPlayerState()I
++
++    move-result v2
++
++    const/4 v3, 0x2
++
++    if-ne v2, v3, :cond_a
++
++    invoke-virtual {v1}, Landroid/media/AudioPlaybackConfiguration;->getSampleRate()I
++
++    move-result v1
++
++    const v2, 0xbb80
++
++    if-le v1, v2, :cond_a
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_28
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
+ .method private synthetic blacklist lambda$addOnCommunicationDeviceChangedListener$3()Landroid/media/CallbackUtil$DispatcherStub;
+     .registers 3
+ 
+@@ -10267,10 +10321,241 @@
+ .end method
+ 
+ .method public whitelist getParameters(Ljava/lang/String;)Ljava/lang/String;
+-    .registers 3
++    .registers 4
+     .param p1, "keys"    # Ljava/lang/String;
+ 
+     .line 3802
++    const-string v0, "dolby_enable"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_b
++
++    const-string v0, "dolby_enable=1"
++
++    return-object v0
++
++    :cond_b
++    const-string v0, "is_360sdk_supported"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_16
++
++    const-string v0, "is_360sdk_supported=true"
++
++    return-object v0
++
++    :cond_16
++    const-string v0, "360ra_upmix_headphone"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_2d
++
++    const-string v0, "persist.j9110.upmix_on"
++
++    const-string v1, "0"
++
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "360ra_upmix_headphone="
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    return-object v0
++
++    :cond_2d
++    const-string v0, "somc_audio_current_mode"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_be
++
++    invoke-virtual {p0}, Landroid/media/AudioManager;->isMusicActive()Z
++
++    move-result v0
++
++    if-nez v0, :cond_3e
++
++    const-string v0, "somc_audio_current_mode=no_media_sound"
++
++    return-object v0
++
++    :cond_3e
++    const-string v0, "persist.j9110.upmix_on"
++
++    const-string v1, "0"
++
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "1"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_51
++
++    const-string v0, "somc_audio_current_mode=360_upmix"
++
++    return-object v0
++
++    :cond_51
++    const-string v0, "persist.j9110.dolby_on"
++
++    const-string v1, "0"
++
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "1"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_98
++
++    const-string v0, "persist.j9110.dolby_profile"
++
++    const-string v1, ""
++
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "0"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_74
++
++    const-string v0, "somc_audio_current_mode=dolby_atmos_dynamic"
++
++    return-object v0
++
++    :cond_74
++    const-string v1, "1"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_7f
++
++    const-string v0, "somc_audio_current_mode=dolby_atmos_movie"
++
++    return-object v0
++
++    :cond_7f
++    const-string v1, "2"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_8a
++
++    const-string v0, "somc_audio_current_mode=dolby_atmos_music"
++
++    return-object v0
++
++    :cond_8a
++    const-string v1, "3"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_95
++
++    const-string v0, "somc_audio_current_mode=dolby_atmos_custom"
++
++    return-object v0
++
++    :cond_95
++    const-string v0, "somc_audio_current_mode=dolby_atmos"
++
++    return-object v0
++
++    :cond_98
++    const-string v0, "dsee_hx_state"
++
++    invoke-static {v0}, Landroid/media/AudioSystem;->getParameters(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "dsee_hx_state=1"
++
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_a9
++
++    const-string v0, "somc_audio_current_mode=dsee_ultimate"
++
++    return-object v0
++
++    :cond_a9
++    invoke-direct {p0}, Landroid/media/AudioManager;->j9110IsHiResActive()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_b2
++
++    const-string v0, "somc_audio_current_mode=hi_res"
++
++    return-object v0
++
++    :cond_b2
++    invoke-virtual {p0}, Landroid/media/AudioManager;->isMusicActive()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_bb
++
++    const-string v0, "somc_audio_current_mode=normal"
++
++    return-object v0
++
++    :cond_bb
++    const-string v0, "somc_audio_current_mode=no_effect"
++
++    return-object v0
++
++    :cond_be
++    const-string v0, "audio_playback_effect_supported_apps_preset"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_c9
++
++    const-string v0, "audio_playback_effect_supported_apps_preset=com.sonyericsson.music,com.google.android.apps.youtube.music,com.google.android.youtube,com.spotify.music,com.amazon.mp3,com.apple.android.music,deezer.android.app,com.aspiro.tidal,com.soundcloud.android,com.pandora.android,com.tencent.qqmusic,com.tencent.ibg.joox,com.skysoft.kkbox.android,jp.linecorp.linemusic.android,ru.yandex.music,com.nttdocomo.android.dhits,com.kddi.android.UtaPass,com.omusic.gPhone,com.ezpeer.ezpeerplus.v4,com.zvooq.openplay,com.uma.musicvk,fm.awa.liverpool,jp.co.labelgate.moratouch,com.now.moov,com.netflix.mediaclient,com.amazon.avod.thirdpartyclient,com.disney.disneyplus,com.hbo.hbonow,com.hulu.plus,com.viki.android,com.cbs.ca,com.zhiliaoapp.musically,com.ss.android.ugc.trill"
++
++    return-object v0
++
++    :cond_c9
+     invoke-static {p1}, Landroid/media/AudioSystem;->getParameters(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+@@ -16611,6 +16896,49 @@
+     .param p1, "keyValuePairs"    # Ljava/lang/String;
+ 
+     .line 3714
++    const-string v0, "360ra_upmix_headphone="
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_16
++
++    sput-object p1, Landroid/media/AudioManager;->j9110UpmixParam:Ljava/lang/String;
++
++    const/16 v0, 0x16
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "persist.j9110.upmix_on"
++
++    invoke-static {v1, v0}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
++
++    goto :goto_29
++
++    :cond_16
++    const-string v0, "dolby_dap_enable="
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_29
++
++    const/16 v0, 0x11
++
++    invoke-virtual {p1, v0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "persist.j9110.dolby_on"
++
++    invoke-static {v1, v0}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
++
++    :cond_29
++    :goto_29
+     invoke-static {p1}, Landroid/media/AudioSystem;->setParameters(Ljava/lang/String;)I
+ 
+     .line 3715
+@@ -16620,10 +16948,10 @@
+ 
+     .line 3717
+     .local v0, "service":Landroid/media/IAudioService;
+-    :try_start_7
++    :try_start_30
+     invoke-interface {v0, p1}, Landroid/media/IAudioService;->cacheParameters(Ljava/lang/String;)V
+-    :try_end_a
+-    .catch Landroid/os/RemoteException; {:try_start_7 .. :try_end_a} :catch_c
++    :try_end_33
++    .catch Landroid/os/RemoteException; {:try_start_30 .. :try_end_33} :catch_35
+ 
+     .line 3720
+     nop
+@@ -16632,7 +16960,7 @@
+     return-void
+ 
+     .line 3718
+-    :catch_c
++    :catch_35
+     move-exception v1
+ 
+     .line 3719
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/AudioPlaybackConfiguration.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/AudioPlaybackConfiguration.smali"
+index 02e5028..9f7de4f 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/AudioPlaybackConfiguration.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/AudioPlaybackConfiguration.smali"
+@@ -605,7 +605,7 @@
+     iput-object v2, v0, Landroid/media/AudioPlaybackConfiguration;->mIPlayerShell:Landroid/media/AudioPlaybackConfiguration$IPlayerShell;
+ 
+     .line 412
+-    sget-object v2, Landroid/media/AudioPlaybackConfiguration$FormatInfo;->DEFAULT:Landroid/media/AudioPlaybackConfiguration$FormatInfo;
++    iget-object v2, p0, Landroid/media/AudioPlaybackConfiguration;->mFormatInfo:Landroid/media/AudioPlaybackConfiguration$FormatInfo;
+ 
+     const/4 v3, 0x0
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/MediaHTTPConnection.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/MediaHTTPConnection.smali"
+index d327950..f6c53b9 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/MediaHTTPConnection.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/MediaHTTPConnection.smali"
+@@ -12,7 +12,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "MediaHTTPConnection"
+ 
+-.field private static final greylist-max-o VERBOSE:Z = false
++.field private static final greylist-max-o VERBOSE:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/audiofx/AudioEffect.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/audiofx/AudioEffect.smali"
+index 7aadcb5..79644d7 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/audiofx/AudioEffect.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/audiofx/AudioEffect.smali"
+@@ -2476,6 +2476,57 @@
+     .end annotation
+ 
+     .line 740
++    const/4 v0, 0x5
++
++    if-ne p1, v0, :cond_2d
++
++    if-eqz p2, :cond_2d
++
++    array-length v0, p2
++
++    const/16 v1, 0xc
++
++    if-ne v0, v1, :cond_2d
++
++    const/4 v0, 0x0
++
++    aget-byte v0, p2, v0
++
++    if-nez v0, :cond_2d
++
++    const/4 v0, 0x1
++
++    aget-byte v0, p2, v0
++
++    if-nez v0, :cond_2d
++
++    const/4 v0, 0x2
++
++    aget-byte v0, p2, v0
++
++    if-nez v0, :cond_2d
++
++    const/4 v0, 0x3
++
++    aget-byte v0, p2, v0
++
++    const/16 v1, 0xa
++
++    if-ne v0, v1, :cond_2d
++
++    const/16 v0, 0x8
++
++    aget-byte v0, p2, v0
++
++    invoke-static {v0}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "persist.j9110.dolby_profile"
++
++    invoke-static {v1, v0}, Landroid/os/SystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
++
++    :cond_2d
+     invoke-static {p1}, Landroid/media/audiofx/AudioEffect;->intToByteArray(I)[B
+ 
+     move-result-object v0
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/soundtrigger/SoundTriggerDetectionService.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/soundtrigger/SoundTriggerDetectionService.smali"
+index a03861e..01a7313 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c2/android/media/soundtrigger/SoundTriggerDetectionService.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c2/android/media/soundtrigger/SoundTriggerDetectionService.smali"
+@@ -9,7 +9,7 @@
+ 
+ 
+ # static fields
+-.field private static final greylist-max-o DEBUG:Z = false
++.field private static final greylist-max-o DEBUG:Z
+ 
+ .field private static final greylist-max-o LOG_TAG:Ljava/lang/String;
+ 

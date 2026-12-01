@@ -1,0 +1,425 @@
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/Build.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/Build.smali"
+index 26523e7..4f704c4 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/Build.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/Build.smali"
+@@ -1180,205 +1180,11 @@
+ .end method
+ 
+ .method public static greylist-max-o isBuildConsistent()Z
+-    .registers 11
+-
+-    .line 1308
+-    sget-boolean v0, Landroid/os/Build;->IS_ENG:Z
+-
+-    const/4 v1, 0x1
+-
+-    if-eqz v0, :cond_6
+-
+-    return v1
+-
+-    .line 1310
+-    :cond_6
+-    sget-boolean v0, Landroid/os/Build;->IS_TREBLE_ENABLED:Z
+-
+-    const/4 v2, 0x0
+-
+-    const-string v3, "Build"
+-
+-    if-eqz v0, :cond_32
+-
+-    .line 1313
+-    invoke-static {}, Landroid/os/VintfObject;->verifyWithoutAvb()I
+-
+-    move-result v0
+-
+-    .line 1315
+-    .local v0, "result":I
+-    if-eqz v0, :cond_2d
+-
+-    .line 1316
+-    new-instance v4, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v5, "Vendor interface is incompatible, error="
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v4
+-
+-    .line 1317
+-    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v4
+-
+-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    .line 1316
+-    invoke-static {v3, v4}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 1320
+-    :cond_2d
+-    if-nez v0, :cond_30
+-
+-    goto :goto_31
+-
+-    :cond_30
+-    move v1, v2
+-
+-    :goto_31
+-    return v1
+-
+-    .line 1323
+-    .end local v0    # "result":I
+-    :cond_32
+-    const-string/jumbo v0, "ro.system.build.fingerprint"
+-
+-    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 1324
+-    .local v0, "system":Ljava/lang/String;
+-    const-string/jumbo v4, "ro.vendor.build.fingerprint"
+-
+-    invoke-static {v4}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    .line 1325
+-    .local v4, "vendor":Ljava/lang/String;
+-    const-string/jumbo v5, "ro.bootimage.build.fingerprint"
+-
+-    invoke-static {v5}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    .line 1326
+-    .local v5, "bootimage":Ljava/lang/String;
+-    const-string/jumbo v6, "ro.build.expect.bootloader"
+-
+-    invoke-static {v6}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v6
+-
+-    .line 1327
+-    .local v6, "requiredBootloader":Ljava/lang/String;
+-    const-string/jumbo v7, "ro.bootloader"
+-
+-    invoke-static {v7}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    .line 1328
+-    .local v7, "currentBootloader":Ljava/lang/String;
+-    const-string/jumbo v8, "ro.build.expect.baseband"
+-
+-    invoke-static {v8}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v8
+-
+-    .line 1330
+-    .local v8, "requiredRadio":Ljava/lang/String;
+-    invoke-static {}, Landroid/sysprop/TelephonyProperties;->baseband_version()Ljava/util/List;
+-
+-    move-result-object v9
+-
+-    .line 1329
+-    const-string v10, ""
+-
+-    invoke-static {v9, v10}, Landroid/os/Build;->joinListOrElse(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v9
+-
+-    .line 1332
+-    .local v9, "currentRadio":Ljava/lang/String;
+-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v10
+-
+-    if-eqz v10, :cond_72
+-
+-    .line 1333
+-    const-string v1, "Required ro.system.build.fingerprint is empty!"
+-
+-    invoke-static {v3, v1}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 1334
+-    return v2
+-
+-    .line 1337
+-    :cond_72
+-    invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v10
+-
+-    if-nez v10, :cond_9f
+-
+-    .line 1338
+-    invoke-static {v0, v4}, Ljava/util/Objects;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+-
+-    move-result v10
+-
+-    if-nez v10, :cond_9f
+-
+-    .line 1339
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v10, "Mismatched fingerprints; system reported "
+-
+-    invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    const-string v10, " but vendor reported "
+-
+-    invoke-virtual {v1, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v3, v1}, Landroid/util/Slog;->e(Ljava/lang/String;Ljava/lang/String;)I
++    .registers 1
+ 
+-    .line 1341
+-    return v2
++    const/4 v0, 0x1
+ 
+-    .line 1371
+-    :cond_9f
+-    return v1
++    return v0
+ .end method
+ 
+ .method public static blacklist isDebuggable()Z
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/PowerManager.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/PowerManager.smali"
+index e1397f1..0bbadac 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/PowerManager.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/PowerManager.smali"
+@@ -350,6 +350,8 @@
+ 
+ .field public static final blacklist WAKE_REASON_WAKE_MOTION:I = 0x7
+ 
++.field private static volatile whitelist sScreenBrightnessScalingFactor:F
++
+ 
+ # instance fields
+ .field final greylist-max-o mContext:Landroid/content/Context;
+@@ -399,6 +401,16 @@
+ 
+ 
+ # direct methods
++.method static constructor whitelist <clinit>()V
++    .registers 1
++
++    const/high16 v0, 0x3f800000    # 1.0f
++
++    sput v0, Landroid/os/PowerManager;->sScreenBrightnessScalingFactor:F
++
++    return-void
++.end method
++
+ .method public constructor blacklist <init>(Landroid/content/Context;Landroid/os/IPowerManager;Landroid/os/IThermalService;Landroid/os/Handler;)V
+     .registers 8
+     .param p1, "context"    # Landroid/content/Context;
+@@ -1719,6 +1731,14 @@
+     throw v1
+ .end method
+ 
++.method public whitelist getScreenBrightnessScalingFactor()F
++    .registers 1
++
++    sget p0, Landroid/os/PowerManager;->sScreenBrightnessScalingFactor:F
++
++    return p0
++.end method
++
+ .method public blacklist getSoundTriggerPowerSaveMode()I
+     .registers 3
+ 
+@@ -2259,7 +2279,7 @@
+     return v0
+ .end method
+ 
+-.method public isLightDeviceIdleMode()Z
++.method public whitelist isLightDeviceIdleMode()Z
+     .registers 2
+     .annotation runtime Ljava/lang/Deprecated;
+     .end annotation
+@@ -3071,6 +3091,14 @@
+     throw v1
+ .end method
+ 
++.method public whitelist setScreenBrightnessScalingFactor(F)V
++    .registers 2
++
++    sput p1, Landroid/os/PowerManager;->sScreenBrightnessScalingFactor:F
++
++    return-void
++.end method
++
+ .method public greylist-max-o shutdown(ZLjava/lang/String;Z)V
+     .registers 6
+     .param p1, "confirm"    # Z
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/Process.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/Process.smali"
+index 4a60c99..00a3350 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/Process.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/Process.smali"
+@@ -1061,7 +1061,7 @@
+ .method public static final native blacklist sendSignalToProcessGroup(III)I
+ .end method
+ 
+-.method public static setArgV0(Ljava/lang/String;)V
++.method public static whitelist setArgV0(Ljava/lang/String;)V
+     .registers 1
+     .param p0, "text"    # Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/SystemProperties.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/SystemProperties.smali"
+index 818bc40..614dafb 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/os/SystemProperties.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/os/SystemProperties.smali"
+@@ -21,7 +21,7 @@
+ 
+ .field private static final greylist-max-o TAG:Ljava/lang/String; = "SystemProperties"
+ 
+-.field private static final greylist-max-o TRACK_KEY_ACCESS:Z = false
++.field private static final greylist-max-o TRACK_KEY_ACCESS:Z
+ 
+ .field private static final greylist sChangeCallbacks:Ljava/util/ArrayList;
+     .annotation system Ldalvik/annotation/Signature;
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/provider/CallLog.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/provider/CallLog.smali"
+index a1702a5..8e35373 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/provider/CallLog.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/provider/CallLog.smali"
+@@ -29,7 +29,7 @@
+ 
+ .field public static final blacklist SHADOW_CALL_COMPOSER_PICTURE_URI:Landroid/net/Uri;
+ 
+-.field private static final greylist-max-o VERBOSE_LOG:Z = false
++.field private static final greylist-max-o VERBOSE_LOG:Z
+ 
+ 
+ # direct methods
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/security/net/config/NetworkSecurityConfig.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/security/net/config/NetworkSecurityConfig.smali"
+index 82d8866..ecdbeba 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/security/net/config/NetworkSecurityConfig.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/security/net/config/NetworkSecurityConfig.smali"
+@@ -14,7 +14,7 @@
+ # static fields
+ .field public static final greylist-max-o DEFAULT_CLEARTEXT_TRAFFIC_PERMITTED:Z = true
+ 
+-.field public static final greylist-max-o DEFAULT_HSTS_ENFORCED:Z = false
++.field public static final greylist-max-o DEFAULT_HSTS_ENFORCED:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/service/voice/AbstractDetector.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/service/voice/AbstractDetector.smali"
+index 00d3c56..cfedd3c 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/service/voice/AbstractDetector.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/service/voice/AbstractDetector.smali"
+@@ -15,7 +15,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/service/voice/SoftwareHotwordDetector.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/service/voice/SoftwareHotwordDetector.smali"
+index d662861..5c76f7a 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/service/voice/SoftwareHotwordDetector.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/service/voice/SoftwareHotwordDetector.smali"
+@@ -13,7 +13,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/service/voice/VisualQueryDetector.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/service/voice/VisualQueryDetector.smali"
+index 5ba474f..69f6731 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/service/voice/VisualQueryDetector.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/service/voice/VisualQueryDetector.smali"
+@@ -18,7 +18,7 @@
+ 
+ 
+ # static fields
+-.field private static final blacklist DEBUG:Z = false
++.field private static final blacklist DEBUG:Z
+ 
+ .field private static final blacklist TAG:Ljava/lang/String;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telecom/Log.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telecom/Log.smali"
+index e8f2067..7f67841 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telecom/Log.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telecom/Log.smali"
+@@ -14,7 +14,7 @@
+ 
+ .field private static final greylist-max-o EXTENDED_LOGGING_DURATION_MILLIS:J = 0x1b7740L
+ 
+-.field private static final greylist-max-o FORCE_LOGGING:Z = false
++.field private static final greylist-max-o FORCE_LOGGING:Z
+ 
+ .field public static greylist-max-o INFO:Z
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telephony/CellSignalStrengthNr.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telephony/CellSignalStrengthNr.smali"
+index e996414..5b4b4d3 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telephony/CellSignalStrengthNr.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telephony/CellSignalStrengthNr.smali"
+@@ -35,7 +35,7 @@
+ 
+ .field public static final blacklist USE_SSSINR:I = 0x4
+ 
+-.field private static final blacklist VDBG:Z = false
++.field private static final blacklist VDBG:Z
+ 
+ .field private static final blacklist sInvalid:Landroid/telephony/CellSignalStrengthNr;
+ 
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telephony/ServiceState.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telephony/ServiceState.smali"
+index 7d6f078..dcb307c 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telephony/ServiceState.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telephony/ServiceState.smali"
+@@ -129,7 +129,7 @@
+ 
+ .field public static final whitelist UNKNOWN_ID:I = -0x1
+ 
+-.field static final greylist-max-o VDBG:Z = false
++.field static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
+diff --git "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telephony/data/ApnSetting.smali" "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telephony/data/ApnSetting.smali"
+index a4f5819..6d6a1d8 100644
+--- "a/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_orig_c3/android/telephony/data/ApnSetting.smali"
++++ "b/E:\\j9110\\repos\\_stage\\jar_diffs\\fw_v17_c3/android/telephony/data/ApnSetting.smali"
+@@ -263,7 +263,7 @@
+ 
+ .field private static final blacklist V7_FORMAT_REGEX:Ljava/lang/String; = "^\\[ApnSettingV7\\]\\s*"
+ 
+-.field private static final greylist-max-o VDBG:Z = false
++.field private static final greylist-max-o VDBG:Z
+ 
+ 
+ # instance fields
